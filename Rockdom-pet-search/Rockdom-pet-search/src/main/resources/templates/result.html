@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>搜索结果</title>
+</head>
+<body>
+<h1>📋 搜索结果</h1>
+
+<!-- 如果有错误信息，显示红色文字 -->
+<div th:if="${error}" style="color: red; font-weight: bold;">
+    <p th:text="${error}"></p>
+</div>
+
+<!-- 如果有宠物数据，显示表格 -->
+<table th:unless="${error}" border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>名称</th>
+        <th>适合身高范围</th>
+        <th>适合体重范围</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="pet : ${pets}">
+        <td th:text="${pet.name}"></td>
+        <td><span th:text="${pet.minHeight}"></span> - <span th:text="${pet.maxHeight}"></span> 米</td>
+        <td><span th:text="${pet.minWeight}"></span> - <span th:text="${pet.maxWeight}"></span> 公斤</td>
+    </tr>
+    </tbody>
+</table>
+
+<br>
+<a href="/">← 返回重新搜索</a>
+</body>
+</html>

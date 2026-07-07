@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>宠物搜索</title>
+</head>
+<body>
+<h1>🐾 宠物搜索</h1>
+<form action="/search" method="post">
+    <p>
+        <label>身高 (米): <input type="number" step="0.01" name="height" required></label>
+    </p>
+    <p>
+        <label>体重 (公斤): <input type="number" step="0.1" name="weight" required></label>
+    </p>
+    <button type="submit">🔍 查询</button>
+</form>
+</body>
+</html>
